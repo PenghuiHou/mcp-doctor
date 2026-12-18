@@ -1,67 +1,47 @@
 # MCP Doctor
 
-[English](README.md) · [Agent 工作流](SKILL.md) · [分析口径](references/playbook.md) · [模拟样例](examples/)
+[English](README.md) · [技能说明](SKILL.md) · [示例文件](examples/)
 
-## 启用工具后，为什么连一句话都发不出去？
+MCP Doctor 对比两次请求里的工具定义，根据日志提示你优先检查哪个工具、哪个字段。它只读本地文件，不启动 MCP 服务，也不修改配置。
 
-从最早出现的错误入手，区分启动、连接、工具发现和请求校验。给出可以复测的下一步，并保留恢复原状的办法。
+接入一个新服务后，连一句简单的问候都发不出去。[日志](examples/failure.txt)里留下了这条报错。
 
-![模拟清单新增 4 个、移除 1 个、修改 1 个定义，紧凑序列化后的体积增加了 442 字节。更新工具同时存在必填字段疑点。优先核对错误指向的字段，再隔离大小和数量的影响。](docs/preview.svg)
+```text
+HTTP 400 · tools[3].input_schema · review required properties
+```
 
-模拟清单新增 4 个、移除 1 个、修改 1 个定义，紧凑序列化后的体积增加了 442 字节。更新工具同时存在必填字段疑点。优先核对错误指向的字段，再隔离大小和数量的影响。
+![按请求中的顺序，tools[3] 对应 library 的 update 工具。它要求传 item，但只定义了 id。](docs/preview.zh-CN.svg)
 
-## 无需 Python 即可体验
+`tools[3]` 指向[请求列表](examples/after.json)里的第 **4** 个工具。它把 `item` 列为必填字段，`properties` 里却只定义了 `id`。先核对接口到底需要哪个字段，再用同一条请求复测。
 
-**浏览器使用** · [下载项目](https://github.com/penghuihou8-afk/mcp-doctor/archive/refs/heads/main.zip) 解压后用浏览器打开 `lab.html`。粘贴工具数组或包含 before 和 after 的对象，按名称或异常筛选，查看服务占用和建议测试分组。所有示例均为模拟数据。可用 Print report 另存为 PDF。
+这次工具数也从 2 个涨到了 5 个。仅凭 400 报错，判断不了是不是数量超限。排查索引时要保留实际发送顺序，客户端可能会重排工具。
 
-**用 Agent 调用** · 可选用 [Skills CLI](https://github.com/vercel-labs/skills) 或下方手动方式。
+## 对比工具清单
+
+[下载项目](https://github.com/penghuihou8-afk/mcp-doctor/archive/refs/heads/main.zip)，解压后打开 `lab.html`。在 **Filter tools** 输入 `update`，查看示例里的字段警告。换成自己的数据时，可以粘贴工具数组，或带有 `before` 和 `after` 两个数组的 JSON 对象。
+
+## 让 Agent 排查
 
 ```sh
 npx skills add penghuihou8-afk/mcp-doctor
 ```
 
-在 Codex 中试试下面的提示词。Claude Code 可用 `/mcp-doctor` 加上相同的请求。
+先删掉密钥、环境变量值和私人内容，再把报错片段和两份清单交给 Codex。
 
-> $mcp-doctor 启用一个服务后出现 400。请比较这两份脱敏工具清单和错误信息，给出最小对照实验，先不要改配置。
+> $mcp-doctor 加了一个 MCP 服务后，连发一句话都会报 400。帮我看一下 failure.txt 和前后两份工具清单，先检查哪一处？请保留原配置。
 
-<details><summary>手动安装、更新与移除</summary>
+## 生成诊断报告
 
-将包含 SKILL.md 的解压目录整体复制到下列项目路径之一，按下表命名，保留脚本和参考资料。
-
-| Client | Project folder |
-| --- | --- |
-| Codex | `.agents/skills/mcp-doctor/` |
-| Claude Code | `.claude/skills/mcp-doctor/` |
-
-开启新会话，查看技能列表并试用。更新前比对本地修改，卸载时将该目录移出技能路径。其他客户端请按其官方目录结构操作。
-
-</details>
-
-## 选择场景
-
-| 任务 | 交付内容 |
-| --- | --- |
-| 服务起不来 | 检查命令可见性、参数类型与空环境变量。 |
-| 模型请求报错 | 对脱敏日志分类，比较工具增删和定义变化。 |
-| 多项同时变化 | 分组复测并准备回滚，不会执行配置中的命令。 |
-
-## 复现分析
-
-如需精确计算，在项目根目录用 Python 3.9 以上运行。输出路径需为新文件。
+在仓库根目录用 Python 3.9+ 运行，打开生成的 `diff.html`。
 
 ```sh
-python3 scripts/analyze.py --demo --html report.html --json report.json
-python3 scripts/analyze.py examples/after.json --before examples/before.json --error-log examples/failure.txt --status 400 --before-status 200 --anonymous --html diff.html
-python3 scripts/analyze.py examples/launch.json --check-path
-python3 -B -m unittest -v
+python3 scripts/analyze.py examples/after.json --before examples/before.json --error-log examples/failure.txt --status 400 --before-status 200 --html diff.html
 ```
 
-浏览器和脚本都在本地处理数据。简单场景可交给 Agent 直接在对话中分析。脚本单文件上限为 32 MB，交互页支持 2 MB 以内的文本，可重置示例。
+如果服务根本没启动，可以单独检查[启动配置](examples/launch.json)。`--check-path` 只检查当前终端能否找到命令。TOML 配置需要 Python 3.11+。
 
-## 适用范围与隐私
+```sh
+python3 scripts/analyze.py examples/launch.json --check-path
+```
 
-配置和实际发送的工具可能不同。支持 JSON，解析 TOML 需 Python 3.11 以上。脚本不连接服务、不抓取流量、不自动修复配置。匿名模式保留统计量。
-
-请使用脱敏输入。托管 Agent 可能按自身策略处理上下文。分享前检查报告。客户端安装路径提供给使用者自行验证。
-
-[Evaluation cases](docs/evaluation.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
+[手动安装](docs/install.md#手动安装) · [分析方法](references/playbook.md) · [测试用例](docs/evaluation.md) · [贡献指南](CONTRIBUTING.md)

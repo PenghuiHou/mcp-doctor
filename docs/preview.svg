@@ -1,8 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 304" role="img"><title>The current list has four additions, one removal and one edit. Its compact size grew by 442 bytes. A required field in the update tool has no matching local property. Check the error pointer before testing a size limit.</title>
-<rect width="1080" height="304" rx="22" fill="#101c2b"/>
-<g font-family="Arial, Helvetica, sans-serif" fill="white">
-<text x="42" y="63" letter-spacing="2" font-weight="bold" font-size="15" fill="#abbed0">AGENT SKILL   /   CASE 01</text>
-<text x="40" y="121" font-size="49" font-weight="bold" letter-spacing="-2">MCP Doctor</text>
-<text x="42" y="154" font-size="17" fill="#bbe0dc">Synthetic example</text>
-<path d="M42 190H1038" stroke="#38495a"/>
-<text x="450" y="76" font-size="18" fill="#b5c3d1">Before</text><rect x="555" y="64" width="375" height="14" fill="#293747" rx="4"/><rect x="555.00" y="64" width="54.40" height="14" fill="#58dabe" rx="4"/><text x="1033" y="77" font-size="18" text-anchor="end">75 B</text><text x="450" y="119" font-size="18" fill="#b5c3d1">After</text><rect x="555" y="107" width="375" height="14" fill="#293747" rx="4"/><rect x="555.00" y="107" width="375.00" height="14" fill="#58dabe" rx="4"/><text x="1033" y="120" font-size="18" text-anchor="end">517 B</text><text x="42" y="239" font-size="29" font-weight="bold">75 → 517 B</text><text x="42" y="270" font-size="17" fill="#a7b8c9">Tool definitions</text><text x="382" y="239" font-size="29" font-weight="bold">5 tools</text><text x="382" y="270" font-size="17" fill="#a7b8c9">Current snapshot</text><text x="722" y="239" font-size="29" font-weight="bold">1 flag</text><text x="722" y="270" font-size="17" fill="#a7b8c9">Schema review</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="454" viewBox="0 0 1120 454" role="img" aria-labelledby="title">
+<title id="title">Tracing HTTP 400 to a tool definition</title>
+<rect x="0" y="0" width="1120" height="454" rx="16" fill="#201c33" />
+<rect x="0" y="0" width="1120" height="96" rx="16" fill="#302746" />
+<rect x="0" y="75" width="1120" height="21" rx="0" fill="#302746" />
+<path d="M44 59L60 30 76 59Z M60 41V48" stroke="#ffb696" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<circle cx="60" cy="54" r="1.8" fill="#ffb696" stroke="none" stroke-width="0"/>
+<text x="96" y="58" font-size="28" fill="#ffb696" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="700" >HTTP 400</text>
+<text x="275" y="58" font-size="26" fill="#fff" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="600" >tools[3].input_schema</text>
+<text x="1080" y="57" font-size="20" fill="#c1b6dc" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" font-weight="500" >failure.txt</text>
+<text x="42" y="145" font-size="22" fill="#c7c1df" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="start" font-weight="600" >Request order</text>
+<text x="43" y="194" font-size="22" fill="#aaa0c7" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="500" >[0]</text>
+<text x="108" y="194" font-size="22" fill="#d6d2e8" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="400" >mcp__notes__find</text>
+<text x="43" y="247" font-size="22" fill="#aaa0c7" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="500" >[1]</text>
+<text x="108" y="247" font-size="22" fill="#d6d2e8" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="400" >mcp__library__list</text>
+<text x="43" y="300" font-size="22" fill="#aaa0c7" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="500" >[2]</text>
+<text x="108" y="300" font-size="22" fill="#d6d2e8" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="400" >mcp__library__read</text>
+<rect x="26" y="322" width="423" height="46" rx="8" fill="#493a65" />
+<text x="43" y="353" font-size="22" fill="#ffb696" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="500" >[3]</text>
+<text x="108" y="353" font-size="22" fill="#fff" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="700" >mcp__library__update</text>
+<text x="43" y="406" font-size="22" fill="#aaa0c7" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="500" >[4]</text>
+<text x="108" y="406" font-size="22" fill="#d6d2e8" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="400" >mcp__library__export</text>
+<circle cx="432" cy="345" r="6" fill="#ffb696" stroke="none" stroke-width="0"/>
+<path d="M432 345H481Q507 345 507 319V194Q507 169 531 169H566M554 158l12 11-12 11" stroke="#ffb696" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<rect x="584" y="124" width="503" height="295" rx="13" fill="#f3f1ff" />
+<path d="M584 188H1087" stroke="#cec6ec" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<text x="613" y="166" font-size="24" fill="#292046" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="700" >inputSchema</text>
+<text x="1057" y="165" font-size="20" fill="#6240af" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end" font-weight="600" >Tool 4</text>
+<text x="613" y="230" font-size="23" fill="#6240af" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="500" >properties</text>
+<text x="613" y="282" font-size="23" fill="#6240af" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="start" font-weight="500" >required</text>
+<rect x="810" y="200" width="114" height="43" rx="7" fill="#dbd2ff" />
+<rect x="810" y="252" width="114" height="43" rx="7" fill="#ffdccd" />
+<text x="867" y="230" font-size="24" fill="#292046" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="middle" font-weight="700" >id</text>
+<text x="867" y="282" font-size="24" fill="#96310b" font-family="Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="middle" font-weight="700" >item</text>
+<path d="M942 221h13q12 0 12 12q0 14 13 14q-13 0-13 14q0 12-12 12h-13" stroke="#866fbd" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<text x="1000" y="258" font-size="32" fill="#6240af" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="start" font-weight="700" >≠</text>
+<path d="M613 316H1058" stroke="#cec6ec" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<text x="613" y="355" font-size="23" fill="#292046" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="start" font-weight="600" >The tool requires “item” but only</text>
+<text x="613" y="387" font-size="23" fill="#292046" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="start" font-weight="600" >defines “id” in its properties.</text>
+</svg>
