@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "notes": {
+      "command": "example-not-installed",
+      "args": [
+        "serve"
+      ],
+      "env": {
+        "API_KEY": ""
+      }
+    },
+    "remote": {
+      "url": "https://example.invalid/mcp"
+    }
+  }
+}

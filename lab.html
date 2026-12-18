@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'"
+  />
+  <title>MCP Doctor · Offline lab</title>
+  <style>
+    :root {
+      --ink: #17282d;
+      --dim: #526268;
+      --accent: #007864;
+      --pale: color-mix(in srgb, var(--accent) 7%, white);
+      --line: #dce2e3;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6f7;
+      color: var(--ink);
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 28px 24px;
+    }
+    header,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+    }
+    b {
+      font-size: 19px;
+      letter-spacing: -0.7px;
+    }
+    b:before {
+      content: "";
+      display: inline-block;
+      background: var(--accent);
+      width: 16px;
+      height: 16px;
+      border-radius: 4px 4px 4px 0;
+      margin-right: 10px;
+    }
+    small,
+    dt {
+      font:
+        600 12px/1.45 ui-monospace,
+        monospace;
+      letter-spacing: 0.04em;
+      color: var(--dim);
+    }
+    h1 {
+      font-size: clamp(28px, 4.1vw, 45px);
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      margin: 32px 0 12px;
+    }
+    p {
+      color: var(--dim);
+      max-width: 82ch;
+      margin: 8px 0 18px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      background: white;
+      color: var(--ink);
+    }
+    button {
+      cursor: pointer;
+      font-weight: 550;
+      font-size: 14px;
+    }
+    button:hover {
+      border-color: var(--accent);
+    }
+    button.primary {
+      background: var(--accent);
+      color: white;
+    }
+    details,
+    section,
+    dl {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      padding: 20px;
+      margin: 14px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      font:
+        13px/1.5 ui-monospace,
+        monospace;
+      border: 1px solid #c2ccce;
+      border-radius: 8px;
+      margin: 8px 0;
+      padding: 12px;
+      resize: vertical;
+    }
+    details p {
+      font-size: 14px;
+    }
+    nav label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="range"] {
+      accent-color: var(--accent);
+      padding: 0;
+      max-width: 170px;
+    }
+    input[type="number"] {
+      width: 92px;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 16px;
+    }
+    dd {
+      font-size: 26px;
+      letter-spacing: -0.045em;
+      font-weight: 600;
+      margin: 3px 0 0;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    dt {
+      text-transform: uppercase;
+    }
+    aside {
+      background: var(--pale);
+      color: var(--accent);
+      padding: 15px 18px;
+      border-left: 3px solid var(--accent);
+      font-weight: 520;
+      margin: 15px 0;
+      overflow-wrap: anywhere;
+    }
+    article {
+      overflow: auto;
+      max-height: 500px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      min-width: 85px;
+      overflow-wrap: anywhere;
+    }
+    th {
+      background: var(--pale);
+      position: sticky;
+      top: 0;
+    }
+    tr:hover {
+      background: #f5f7f7;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 28% 1fr 15%;
+      gap: 12px;
+      font:
+        13px/1.4 ui-monospace,
+        monospace;
+      align-items: center;
+      padding: 7px 0;
+      overflow-wrap: anywhere;
+    }
+    .bar div {
+      background: #edf1f3;
+      border-radius: 3px;
+    }
+    .bar i {
+      display: block;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+    .bar i.hot {
+      background: #d15332;
+    }
+    .bar i.alt {
+      background: #9aacc0;
+    }
+    .bar span:last-child {
+      text-align: right;
+    }
+    footer {
+      padding: 14px 0;
+      color: var(--dim);
+      font-size: 13px;
+    }
+    #error {
+      color: #a83214;
+      font-weight: 600;
+    }
+    svg {
+      width: 100%;
+      max-height: 280px;
+    }
+    summary:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #569bd6;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 16px;
+      }
+      section,
+      dl,
+      details {
+        padding: 13px;
+      }
+      .bar {
+        font-size: 11px;
+        gap: 6px;
+      }
+      dl {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media print {
+      button,
+      details,
+      nav {
+        display: none;
+      }
+      article {
+        max-height: none;
+        overflow: visible;
+      }
+      body {
+        background: white;
+      }
+      * {
+        print-color-adjust: exact;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>MCP Doctor</b><small id="mode">OFFLINE LAB / SYNTHETIC DATA</small>
+      <nav>
+        <button id="reset">Reset example</button
+        ><button id="print">Print report</button>
+      </nav>
+    </header>
+    <h1>What changed before the failure?</h1>
+    <p>
+      Compare tool lists and separate a change in size from a potential schema
+      issue.
+    </p>
+    <details id="editor">
+      <summary>Inspect or replace input</summary>
+      <p>
+        Paste a JSON array of named tools, a tools object or a before/after
+        pair. Replace any private fields first.
+      </p>
+      <textarea
+        id="input"
+        aria-label="Data"
+        spellcheck="false"
+        autocomplete="off"
+      ></textarea>
+      <nav>
+        <input type="file" id="pick" aria-label="Read local text" /><button
+          id="apply"
+          class="primary"
+        >
+          Analyze input
+        </button>
+      </nav>
+    </details>
+    <nav id="controls">
+      <input
+        id="query"
+        type="search"
+        aria-label="Tool name"
+        placeholder="Filter tools"
+      /><label><input type="checkbox" id="flag" />Show flags only</label>
+    </nav>
+    <p id="error" role="alert"></p>
+    <div id="output" aria-live="polite"></div>
+    <footer>
+      No network requests · No saved history · Only load redacted data. Review
+      the report before sharing.
+    </footer>
+  </main>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const e = (v) =>
+      String(v ?? "—").replace(
+        /[&<>"']/g,
+        (x) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[x],
+      );
+    const check = (ok, why) => {
+      if (!ok) throw Error(why);
+    };
+    function cards(values) {
+      return (
+        "<dl>" +
+        Object.entries(values)
+          .map(
+            ([k, v]) => "<div><dt>" + e(k) + "</dt><dd>" + e(v) + "</dd></div>",
+          )
+          .join("") +
+        "</dl>"
+      );
+    }
+    function section(name, body) {
+      return "<section><h2>" + e(name) + "</h2>" + body + "</section>";
+    }
+    function table(headers, rows) {
+      return (
+        "<article><table><thead><tr>" +
+        headers.map((h) => "<th>" + e(h) + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rows
+          .map(
+            (r) =>
+              "<tr>" + r.map((c) => "<td>" + e(c) + "</td>").join("") + "</tr>",
+          )
+          .join("") +
+        "</tbody></table></article>"
+      );
+    }
+    function bar(label, start, length, value, cls = "") {
+      return (
+        '<div class="bar"><span>' +
+        e(label) +
+        '</span><div><i class="' +
+        cls +
+        '" style="margin-left:' +
+        start +
+        "%;width:" +
+        length +
+        '%"></i></div><span>' +
+        e(value) +
+        "</span></div>"
+      );
+    }
+    function note(s) {
+      return "<aside>" + e(s) + "</aside>";
+    }
+    const seed =
+      '{\n  "before": [\n    {\n      "name": "mcp__notes__find",\n      "description": "Search notes"\n    },\n    {\n      "name": "clock"\n    }\n  ],\n  "after": [\n    {\n      "name": "mcp__notes__find",\n      "description": "Find notes by phrase and optional creation date"\n    },\n    {\n      "name": "mcp__library__list",\n      "inputSchema": {\n        "type": "object",\n        "properties": {\n          "id": {\n            "type": "string"\n          }\n        }\n      }\n    },\n    {\n      "name": "mcp__library__read",\n      "inputSchema": {\n        "type": "object",\n        "properties": {\n          "id": {\n            "type": "string"\n          }\n        }\n      }\n    },\n    {\n      "name": "mcp__library__update",\n      "inputSchema": {\n        "type": "object",\n        "properties": {\n          "id": {\n            "type": "string"\n          }\n        },\n        "required": [\n          "item"\n        ]\n      }\n    },\n    {\n      "name": "mcp__library__export",\n      "inputSchema": {\n        "type": "object",\n        "properties": {\n          "id": {\n            "type": "string"\n          }\n        }\n      }\n    }\n  ]\n}';
+    function analyze(s) {
+      const input = JSON.parse(s);
+      function scan(data) {
+        const arr = Array.isArray(data)
+          ? data
+          : (data?.tools ?? data?.result?.tools);
+        check(
+          Array.isArray(arr) && arr.length <= 3000,
+          "Supply a tools list with up to 3,000 entries, or a before/after object.",
+        );
+        const by = new Map(),
+          bytes = (x) => new TextEncoder().encode(JSON.stringify(x)).length;
+        for (const [i, t] of arr.entries()) {
+          const def = t?.function ?? t,
+            name = def?.name;
+          check(
+            typeof name === "string" && name.trim().length,
+            "Missing tool name at row " + (i + 1),
+          );
+          check(
+            !by.has(name),
+            "Duplicate name at row " + (i + 1) + ". Qualify names by server.",
+          );
+          const schema =
+            def.parameters ?? def.input_schema ?? def.inputSchema ?? {};
+          const problems = [];
+          if (schema.type && schema.type !== "object")
+            problems.push("root type");
+          if (
+            schema.required !== undefined &&
+            (!Array.isArray(schema.required) ||
+              schema.required.some(
+                (k) => !Object.hasOwn(schema.properties ?? {}, k),
+              ))
+          )
+            problems.push("review required fields");
+          const canonical = (obj) =>
+            JSON.stringify(obj, (_, v) =>
+              v && typeof v === "object" && !Array.isArray(v)
+                ? Object.fromEntries(
+                    Object.keys(v)
+                      .sort()
+                      .map((k) => [k, v[k]]),
+                  )
+                : v,
+            );
+          by.set(name, {
+            name,
+            group: t.server || name.match(/^mcp__(.*?)__/u)?.[1] || "Ungrouped",
+            size: bytes(t),
+            data: canonical(t),
+            problems,
+          });
+        }
+        return { by, total: bytes(arr) };
+      }
+      const paired = input?.before != null,
+        a = scan(input?.before ?? []),
+        b = scan(input?.after ?? input);
+      const rows = Array.from(
+        new Set([...a.by.keys(), ...b.by.keys()]),
+        (name) => {
+          const x = a.by.get(name),
+            y = b.by.get(name);
+          const state = !paired
+            ? "current"
+            : !x
+              ? "added"
+              : !y
+                ? "removed"
+                : x.data !== y.data
+                  ? "changed"
+                  : "same";
+          return [
+            name,
+            state,
+            y?.size ?? 0,
+            paired ? (y?.size ?? 0) - (x?.size ?? 0) : null,
+            y?.problems.join(", ") || "",
+          ];
+        },
+      ).sort((x, y) => y[2] - x[2]);
+      const groups = new Map();
+      for (const t of b.by.values())
+        groups.set(
+          String(t.group),
+          (groups.get(String(t.group)) || 0) + t.size,
+        );
+      const alerts = rows.filter((r) => r[4]),
+        pool = rows
+          .filter((r) => ["added", "changed", "current"].includes(r[1]))
+          .map((r) => r[0]);
+      const half = Math.ceil(pool.length / 2);
+      return (
+        cards({
+          Tools: b.by.size,
+          "Tool array": b.total + " B",
+          "Byte change": paired ? b.total - a.total : null,
+          Review: alerts.length,
+        }) +
+        note(
+          alerts.length
+            ? "Review flagged definitions against the original error path before blaming payload size."
+            : "A clean inventory does not prove the server can start or that the provider accepts every definition.",
+        ) +
+        section(
+          "Payload by server · bytes",
+          Array.from(groups)
+            .sort((x, y) => y[1] - x[1])
+            .map(([label, v]) => bar(label, 0, (v * 100) / b.total, v))
+            .join(""),
+        ) +
+        section(
+          "Definitions",
+          table(
+            ["Name", "Change", "Bytes", "Δ bytes", "Review"],
+            rows.filter(
+              (r) =>
+                (!$("flag").checked || r[4]) &&
+                r[0].toLowerCase().includes($("query").value.toLowerCase()),
+            ),
+          ),
+        ) +
+        (pool.length > 1
+          ? section(
+              "Proposed isolation experiment",
+              "<p>Apply each half separately to the same baseline, then both together. Treat removals separately. Keep model and prompt fixed. No requests are sent.</p>" +
+                table(
+                  ["Test", "New or modified definitions"],
+                  [
+                    ["A", pool.slice(0, half).join(", ")],
+                    ["B", pool.slice(half).join(", ")],
+                  ],
+                ),
+            )
+          : note(
+              "Check the individual change or inspect differences outside the tool list.",
+            ))
+      );
+    }
+
+    let source = seed;
+    function render() {
+      try {
+        check(source.length <= 2000000, "Use a text export under 2 MB.");
+        $("output").innerHTML = analyze(source);
+        $("error").textContent = "";
+        $("mode").textContent =
+          source === seed
+            ? "OFFLINE LAB / SYNTHETIC DATA"
+            : "OFFLINE LAB / LOCAL INPUT";
+        $("print").disabled = false;
+        return true;
+      } catch (err) {
+        $("error").textContent = err.message;
+        $("output").textContent = "";
+        $("print").disabled = true;
+        return false;
+      }
+    }
+    $("reset").onclick = () => {
+      source = seed;
+      $("input").value = seed;
+      $("controls").innerHTML = original;
+      render();
+    };
+    const original = $("controls").innerHTML;
+    $("controls").oninput = () => render();
+    $("apply").onclick = () => {
+      source = $("input").value;
+      if (render()) $("editor").open = false;
+    };
+    $("pick").onchange = async (ev) => {
+      const f = ev.target.files[0];
+      if (f) {
+        if (f.size > 2000000) {
+          $("error").textContent = "File exceeds 2 MB.";
+          return;
+        }
+        $("input").value = await f.text();
+      }
+    };
+    $("print").onclick = () => window.print();
+    $("reset").click();
+  </script>
+</html>

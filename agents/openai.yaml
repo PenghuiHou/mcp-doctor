@@ -1,0 +1,5 @@
+interface:
+  display_name: "MCP Doctor"
+  short_description: "Isolate MCP failures without running unknown services"
+  brand_color: "#007864"
+  default_prompt: "Use $mcp-doctor to diagnose my MCP error with the smallest reversible experiment."

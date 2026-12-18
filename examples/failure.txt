@@ -1,0 +1,1 @@
+HTTP 400 · tools[3].input_schema · review required properties

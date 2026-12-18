@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 304" role="img"><title>The current list has four additions, one removal and one edit. Its compact size grew by 442 bytes. A required field in the update tool has no matching local property. Check the error pointer before testing a size limit.</title>
+<rect width="1080" height="304" rx="22" fill="#101c2b"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="white">
+<text x="42" y="63" letter-spacing="2" font-weight="bold" font-size="15" fill="#abbed0">AGENT SKILL   /   CASE 01</text>
+<text x="40" y="121" font-size="49" font-weight="bold" letter-spacing="-2">MCP Doctor</text>
+<text x="42" y="154" font-size="17" fill="#bbe0dc">Synthetic example</text>
+<path d="M42 190H1038" stroke="#38495a"/>
+<text x="450" y="76" font-size="18" fill="#b5c3d1">Before</text><rect x="555" y="64" width="375" height="14" fill="#293747" rx="4"/><rect x="555.00" y="64" width="54.40" height="14" fill="#58dabe" rx="4"/><text x="1033" y="77" font-size="18" text-anchor="end">75 B</text><text x="450" y="119" font-size="18" fill="#b5c3d1">After</text><rect x="555" y="107" width="375" height="14" fill="#293747" rx="4"/><rect x="555.00" y="107" width="375.00" height="14" fill="#58dabe" rx="4"/><text x="1033" y="120" font-size="18" text-anchor="end">517 B</text><text x="42" y="239" font-size="29" font-weight="bold">75 → 517 B</text><text x="42" y="270" font-size="17" fill="#a7b8c9">Tool definitions</text><text x="382" y="239" font-size="29" font-weight="bold">5 tools</text><text x="382" y="270" font-size="17" fill="#a7b8c9">Current snapshot</text><text x="722" y="239" font-size="29" font-weight="bold">1 flag</text><text x="722" y="270" font-size="17" fill="#a7b8c9">Schema review</text></g></svg>
