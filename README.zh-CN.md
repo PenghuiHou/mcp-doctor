@@ -18,12 +18,12 @@ HTTP 400 · tools[3].input_schema · review required properties
 
 ## 对比工具清单
 
-[下载项目](https://github.com/penghuihou8-afk/mcp-doctor/archive/refs/heads/main.zip)，解压后打开 `lab.html`。在 **Filter tools** 输入 `update`，查看示例里的字段警告。换成自己的数据时，可以粘贴工具数组，或带有 `before` 和 `after` 两个数组的 JSON 对象。
+[下载项目](https://github.com/PenghuiHou/mcp-doctor/archive/refs/heads/main.zip)，解压后打开 `lab.html`。在 **Filter tools** 输入 `update`，查看示例里的字段警告。换成自己的数据时，可以粘贴工具数组，或带有 `before` 和 `after` 两个数组的 JSON 对象。
 
 ## 让 Agent 排查
 
 ```sh
-npx skills add penghuihou8-afk/mcp-doctor
+npx skills add PenghuiHou/mcp-doctor
 ```
 
 先删掉密钥、环境变量值和私人内容，再把报错片段和两份清单交给 Codex。

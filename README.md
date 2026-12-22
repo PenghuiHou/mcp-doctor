@@ -18,12 +18,12 @@ The tool count also grew from two to five. A 400 alone tells you little about a 
 
 ## Compare tool lists
 
-[Download the project](https://github.com/penghuihou8-afk/mcp-doctor/archive/refs/heads/main.zip), unzip it and open `lab.html`. Type `update` in **Filter tools** to find the warning. To inspect your own data, paste a tool array or a JSON object containing `before` and `after` arrays.
+[Download the project](https://github.com/PenghuiHou/mcp-doctor/archive/refs/heads/main.zip), unzip it and open `lab.html`. Type `update` in **Filter tools** to find the warning. To inspect your own data, paste a tool array or a JSON object containing `before` and `after` arrays.
 
 ## Ask an agent
 
 ```sh
-npx skills add penghuihou8-afk/mcp-doctor
+npx skills add PenghuiHou/mcp-doctor
 ```
 
 Remove credentials, environment values and private content before attaching the log excerpt and both lists. Try this in Codex.
